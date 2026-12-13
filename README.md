@@ -1,54 +1,33 @@
-# Remotion video
+# Code Frames anime scenes (free Claude skill)
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Type one sentence, get an anime-style landscape that is drawn entirely in code: painted trees from 15 species,
+thousands of grass blades, bushes that move like cloth, cumulus clouds, poles and fences, all in a layered wind.
+From the Code Frames video "How to Make Anime Scenes with Claude Code".
 
-Welcome to your Remotion project!
+No AI images, no stock footage, no downloaded textures: every pixel comes from the code in `engine/`.
 
-## Commands
+## You need
+Claude Code, Node 18+ and a Remotion project (the skill offers to create one with `npx create-video@latest`).
+Rendering is heavy; any recent computer works, it just takes a few minutes per clip.
 
-**Install Dependencies**
+## Install (Claude Code)
+1. Download this repository (green **Code** button, **Download ZIP**) and unzip it.
+2. Put the folder in your project at `.claude/skills/anime-scenes/` (create the folders if they don't exist), so the
+   file `.claude/skills/anime-scenes/SKILL.md` exists.
+3. Start Claude Code in that project and type one sentence, for example:
+   "Use the anime-scenes skill: a windy hillside, one old oak, a dirt path."
 
-```console
-npm i --loglevel=error
-```
+The first time, Claude copies `engine/anime/` into your project's `src/anime/` and registers the scenes.
 
-**Start Preview**
+## Change the skill itself
+Open Claude Code and say what you want every scene to have, for example
+"make the skill's default season autumn". Claude edits the **Defaults** in `SKILL.md`, and every scene after that
+follows.
 
-```console
-npm run dev
-```
+## What's inside
+- `SKILL.md`: the one-sentence-to-scene method and the defaults
+- `anime-trees/`, `anime-grass/`, `anime-bushes/`, `anime-clouds/`, `anime-poles/`: one guide per part of the scene
+- `engine/anime/`: the drawing and wind code (TypeScript, needs only `react` and `remotion`)
+- `engine/Root.example.tsx`: the ready-made scenes to register
 
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Licence: MIT. Made by Code Frames (youtube.com/@codeframes).
